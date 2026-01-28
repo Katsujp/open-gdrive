@@ -1,0 +1,36 @@
+# タスク: Google Drive Web URL Opener 開発
+
+- [x] **調査: 実現方法の特定** <!-- id: 0 -->
+    - [x] Web検索: Google Drive for DesktopのローカルDB仕様やPowerShellでのURL取得方法 <!-- id: 1 -->
+    - [x] DBファイルの場所特定とアクセス確認 <!-- id: 15 -->
+        - [x] 標準パス確認 (IDフォルダなし) <!-- id: 17 -->
+        - [x] `root_preference_sqlite.db` 解析 <!-- id: 18 -->
+        - [x] User IDフォルダ特定 (`100496698758779304655`) <!-- id: 21 -->
+    - [x] `metadata_sqlite_db` のスキーマ解析 (itemsテーブル, local_entryなど) <!-- id: 2 -->
+        - [x] items テーブル存在確認 <!-- id: 22 -->
+        - [x] items テーブルのカラム詳細確認 (local_titleあり) <!-- id: 23 -->
+        - [x] stable_parents / roots テーブル確認 <!-- id: 24 -->
+    - [x] ローカルパスからResource IDへのマッピングロジック確立 <!-- id: 16 -->
+    - [x] アプローチの決定 (Local DB解析 + Python) <!-- id: 3 -->
+- [x] **設計: ツールの仕様策定** <!-- id: 4 -->
+    - [x] 言語選定: PowerShell (ラッパー) + Python (ロジック) <!-- id: 5 -->
+    - [x] 入力形式: 引数でパスを受け取る形式 <!-- id: 6 -->
+- [x] **実装: プロトタイプ作成** <!-- id: 7 -->
+    - [x] Pythonスクリプト作成 (`resolve_gdrive_url.py`) <!-- id: 8 -->
+        - [x] ファイル解析ロジック実装 <!-- id: 25 -->
+        - [x] フォルダURL対応ロジック実装 <!-- id: 26 -->
+        - [x] 高速化: Recursive CTEの実装 (完了) <!-- id: 28 -->
+        - [x] URL種別の最適化 (完了) <!-- id: 31 -->
+        - [x] 大文字小文字許容検索の実装 (完了) <!-- id: 33 -->
+        - [/] パス特定ロジックの改善 (実装中) <!-- id: 35 -->
+    - [x] PowerShellスクリプト作成 (`open-g.ps1` にリネーム) <!-- id: 9 -->
+- [/] **検証: 動作確認** <!-- id: 10 -->
+    - [x] 異常系: 未同期ファイル、同期対象外フォルダのテスト <!-- id: 12 -->
+    - [x] 性能改善の確認 (Recursive CTE実装済み) <!-- id: 29 -->
+    - [x] アプリケーション直接起動の確認 (ユーザー検証待ち) <!-- id: 32 -->
+    - [ ] .log/.jsonファイルの動作確認 (今回追加) <!-- id: 34 -->
+- [x] **ドキュメント作成** <!-- id: 13 -->
+    - [x] タスクリスト (`task.md`) <!-- id: 19 -->
+    - [x] 実装計画書 (`implementation_plan.md`) <!-- id: 20 -->
+    - [x] 使用手順書 (Walkthrough) (`walkthrough.md`) <!-- id: 14 -->
+    - [x] WSL2連携ガイドの追加 <!-- id: 30 -->
